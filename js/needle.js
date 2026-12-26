@@ -4,7 +4,7 @@
   const scan = document.querySelector('.scan canvas'), strip = document.querySelector('.strip canvas');
   const out = document.querySelector('.strip output'), num = out.querySelector('b'), word = out.querySelector('span');
   const buttons = [...document.querySelectorAll('.seg button')];
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let still = matchMedia('(prefers-reduced-motion: reduce)').matches;     /* paused, by the system setting or by the button */
   const g = scan.getContext('2d'), s = strip.getContext('2d');
   const W = 1160, H = 1010, AX = 580, AY = -20, R0 = 200, R1 = 1010, HALF = 33 * Math.PI / 180;
   const vein = { x: 425, y: 640, rx: 98, ry: 68 }, artery = { x: 770, y: 610, r: 58 };
@@ -126,14 +126,25 @@
   new IntersectionObserver(e => { seen = e.at(-1).isIntersecting; t0 = performance.now(); }).observe(document.querySelector('.hero'));
   function loop(t) {
     const dt = Math.max(0, Math.min(.05, (t - t0) / 1000)); t0 = t;
-    if (seen && !document.hidden) {
+    if (!still && seen && !document.hidden) {
       const e = 1 - Math.exp(-dt * 7); tip[0] += (goal[0] - tip[0]) * e; tip[1] += (goal[1] - tip[1]) * e; tell();
       phase = (phase + dt * BPM / 60) % 1; level += (pressure(phase) - level) * (1 - Math.exp(-dt * 45));
       sx += dt * speed; if (sx > tw) { sx = 0; last = null; }
-      grid(sx, Math.min(tw, sx + 34)); mark(sx, level); draw();
+      grid(sx, Math.min(tw + 4, sx + 34)); mark(sx, level); draw();
     }
     requestAnimationFrame(loop);
   }
   new ResizeObserver(size).observe(strip.parentElement);
-  size(); tell(); draw(); if (!still) requestAnimationFrame(loop);
+  const pauses = [...document.querySelectorAll('.pause')];
+  function motion() {
+    document.documentElement.classList.toggle('paused', still); document.documentElement.classList.toggle('moving', !still);
+    pauses.forEach(b => { const d = b.dataset; b.hidden = false; b.querySelector('span').textContent = still ? d.play : d.pause; b.setAttribute('aria-label', still ? d.playAll : d.pauseAll); });
+  }
+  pauses.forEach(b => b.addEventListener('click', () => { still = !still; motion(); if (still) { tip = [...goal]; tell(); draw(); } }));
+
+  /* a drawing is a keyboard stop only while it scrolls sideways */
+  const plates = new ResizeObserver(l => l.forEach(({ target: p }) => p.scrollWidth > p.clientWidth + 1 ? p.tabIndex = 0 : p.removeAttribute('tabindex')));
+  document.querySelectorAll('.plate').forEach(p => plates.observe(p));
+
+  motion(); size(); tell(); draw(); requestAnimationFrame(loop);
 }

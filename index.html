@@ -15,13 +15,16 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="dark hero">
-  <div class="wrap">
+<div class="dark"><div class="wrap">
     <header class="top">
       <a href="index.html" aria-label="TOM ECMO"><img src="img/logo.svg" alt="TOM ECMO" width="138" height="38"></a>
       <nav aria-label="Main"><a href="#circuit">Circuit</a><a href="#electronics">Electronics</a><a href="#app">App</a><a href="#status">Status</a><a href="#contact">Contact</a></nav>
       <div class="lang"><a href="index.html" lang="en" hreflang="en" aria-current="page">English</a><a href="de.html" lang="de" hreflang="de">Deutsch</a></div>
     </header>
+</div></div>
+<main id="main">
+<div class="dark hero">
+  <div class="wrap">
     <div class="stage">
       <div class="say">
         <h1>Practise cannulation before it counts.</h1>
@@ -35,10 +38,9 @@
       <p><span class="mouse">Drag the needle or click in the image.</span><span class="touch">Tap where the needle tip should go.</span> Simulated in your browser, not measured.</p>
     </div>
   </div>
-  <div class="strip"><output data-artery="Pulsatile backflow. You are in the artery." data-vein="Steady backflow. You are in the vein." data-tissue="No backflow. Keep advancing." data-through="No backflow. You are through the vessel, withdraw slowly." data-past="No backflow. You missed the vessel, withdraw and aim again."><b>112/75 mmHg</b><span>Pulsatile backflow. You are in the artery.</span></output><canvas aria-hidden="true"></canvas></div>
+  <div class="strip"><output data-artery="Pulsatile backflow. You are in the artery." data-vein="Steady backflow. You are in the vein." data-tissue="No backflow. Keep advancing." data-through="No backflow. You are through the vessel, withdraw slowly." data-past="No backflow. You missed the vessel, withdraw and aim again."><b>112/75 mmHg</b><span>Pulsatile backflow. You are in the artery.</span></output><button type="button" class="pause" data-pause="Pause" data-play="Play" data-pause-all="Pause animations" data-play-all="Play animations" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="i-play" d="M8 5.5v13l10.5-6.5Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span></span></button><canvas aria-hidden="true"></canvas></div>
 </div>
 
-<main id="main">
 <section class="band practise"><div class="wrap">
   <div class="shot-l"><figure class="ph to-left"><img src="img/photo/wire-900.webp" srcset="img/photo/wire-900.webp 900w, img/photo/wire.webp 1410w" sizes="(max-width:980px) 100vw, 66vw" width="1410" height="852" alt="A hand feeds a guide wire into a steel tray of dark gelatine. Yellow latex tubes leave the trays." loading="lazy"><figcaption>Wire in place. Training on the previous version, December 2026.</figcaption></figure><div class="foot"><h2>What you can practise</h2><p>The gelatine blocks are recast after use, and the ultrasound machine is the one you already have. TOM ECMO is a training model, not a medical device.</p><p>Planning a course? <a href="mailto:thomas@openecmo.org">Write to Thomas</a>.</p></div></div>
   <div class="shot-r"><ul class="skills"><li><h3>Ultrasound-guided puncture</h3><p>Image artery and vein in short and long axis and bring the needle tip into the vessel under vision.</p></li><li><h3>Femoral ECMO cannulation</h3><p>The full Seldinger sequence: puncture, wire, dilation, cannula.</p></li><li><h3>Artery or vein?</h3><p>Backflow and the pressure curve show which vessel the needle is in.</p></li></ul><figure class="ph "><img src="img/photo/probe-900.webp" srcset="img/photo/probe-900.webp 900w, img/photo/probe.webp 1188w" sizes="(max-width:980px) 100vw, 50vw" width="1188" height="826" alt="One hand holds an ultrasound probe on a gelatine block, another prepares a catheter next to it." loading="lazy"><figcaption>Finding the vessel first. ECMO course, June 2026.</figcaption></figure></div>
@@ -76,7 +78,7 @@
 <text class="n" x="1042" y="326">Clamp</text><text x="1042" y="350">resistance</text>
 <text class="n" x="382" y="564" style="font-size:19px">Arterial pump</text><text class="n" x="702" y="564" style="font-size:19px">Venous pump</text>
 <text class="n" x="840" y="572">Tub</text><text x="840" y="595">pumps always under water</text>
-</svg></div><p class="swipe">Swipe sideways to see the whole drawing.</p>
+</svg></div><div class="under"><button type="button" class="pause" data-pause="Pause" data-play="Play" data-pause-all="Pause animations" data-play-all="Play animations" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="i-play" d="M8 5.5v13l10.5-6.5Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span></span></button><p class="swipe">Swipe sideways to see the whole drawing.</p></div>
   <div class="cap"><p>The vein has its own pump and runs continuously, in the opposite direction to the artery. The drawing shows the current plan with both pumps in the tub. It leaves out the flow meters and the valve for simulated bleeding.</p><dl class="facts"><div><dt>Vessels</dt><dd>Latex tubing, 10 mm artery and 14 mm vein</dd></div><div><dt>Pumps</dt><dd>2 centrifugal pumps, 12 V</dd></div><div><dt>Pressure</dt><dd>2 sensors, 0 to 10 psi (about 517 mmHg)</dd></div><div><dt>Flow</dt><dd>2 turbine flow meters</dd></div><div><dt>Cut-off</dt><dd>450 mmHg, all loads off</dd></div></dl></div>
 </div></section>
 
@@ -99,12 +101,14 @@
   <h2>Where the project stands</h2>
   <ol class="state"><li class=""><p class="when">Since 2025</p><div><h3>Used in ECMO courses</h3><p>The previous generation runs in courses and in intensive care training.</p></div><figure class="ph setup"><img src="img/photo/setup-900.webp" srcset="img/photo/setup-900.webp 900w, img/photo/setup.webp 1800w" sizes="(max-width:980px) 100vw, 34vw" width="1800" height="1056" alt="Phantom on a table: two covered gelatine blocks, connected by clear hoses, and the control box behind them." loading="lazy"><figcaption>June 2026: set up before the course.</figcaption></figure></li><li class=""><p class="when">May 2026</p><div><h3>EuroELSO, Dublin</h3><p>Abstract 350 presented the phantom to the ECMO community.</p></div></li><li class="now"><p class="when">December 2026</p><div><h3>OneBox 2.0 is soldered</h3><p>The board sits in its enclosure and starts firmware 0.4.0. It has not run with water yet.</p></div><figure class="ph encoder"><img src="img/photo/encoder-900.webp" srcset="img/photo/encoder-900.webp 900w, img/photo/encoder.webp 1349w" sizes="(max-width:980px) 100vw, 34vw" width="1349" height="1786" alt="A hand holds the rotary encoder with freshly soldered wires, the circuit board behind it." loading="lazy"><figcaption>December 2026: wiring the rotary encoder.</figcaption></figure></li><li class="next"><p class="when">Next</p><div><h3>Pumps, water, validation</h3><p>First the load test and the first run with water, then studies on realism and learning.</p></div></li><li class="next"><p class="when">Planned for spring 2027</p><div><h3>Launch in Vienna</h3><p>Thomas plans to present the finished TOM ECMO during EuroELSO, 28 April to 1 May 2027.</p></div></li></ol>
 </div></section>
-</main>
 
 <div class="dark band-photo"><figure class="ph "><img src="img/photo/course-900.webp" srcset="img/photo/course-900.webp 900w, img/photo/course.webp 1800w" sizes="100vw" width="1800" height="1000" alt="Two people pass a tool across the table. In front of them two gelatine blocks with latex vessels, syringes and wet lids." loading="lazy"><figcaption>ECMO course, June 2026</figcaption></figure></div>
 <div class="dark" id="contact"><div class="wrap">
   <div class="who"><img class="face" src="img/photo/thomas.webp" width="540" height="675" alt="Thomas Scheller" loading="lazy">
     <div><h2>Who is behind it</h2><p>Dr. med. Thomas Scheller is Section Head, Intensive Care Medicine, at the Heart Centre Trier, Germany. He develops TOM ECMO privately and in his own time, so that cannulation training does not fail on the price of a phantom.</p><p>You run courses, want to build one or do research on simulation? Write to him.</p><a class="mail" href="mailto:thomas@openecmo.org">thomas@openecmo.org</a><p class="ref">EuroELSO 2026 abstract: TOM ECMO: An Open-Source Maker ECMO Cannulation Phantom With Pulsatile Flow and Intuitive User Interface. ORCID <a class="nb" href="https://orcid.org/0000-0002-5638-4264">0000-0002-5638-4264</a>.</p></div></div>
+</div></div>
+</main>
+<div class="dark"><div class="wrap">
   <footer><p>TOM ECMO is a training model, not a medical device. Never use it on humans or animals or connect it to clinical equipment. It is a private project and not a project of the hospital.</p><nav aria-label="Legal"><a href="impressum.html">Legal notice (German)</a><a href="datenschutz.html">Privacy (German)</a></nav></footer>
 </div></div>
 <script src="js/needle.js"></script>

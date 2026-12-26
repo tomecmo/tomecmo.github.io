@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>TOM ECMO: offenes Trainingsmodell für die Kanülierung</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ein Open-Source-Phantom für ultraschallgesteuerte Gefäßpunktion und ECMO-Kanülierung, mit pulsierender Arterie und durchströmter Vene.">
+<meta name="theme-color" content="#050d14">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="canonical" href="https://tomecmo.github.io/de.html"><link rel="alternate" hreflang="en" href="https://tomecmo.github.io/"><link rel="alternate" hreflang="de" href="https://tomecmo.github.io/de.html"><link rel="alternate" hreflang="x-default" href="https://tomecmo.github.io/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tomecmo.github.io/de.html"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="TOM ECMO"><meta property="og:description" content="Ein Open-Source-Phantom für ultraschallgesteuerte Gefäßpunktion und ECMO-Kanülierung, mit pulsierender Arterie und durchströmter Vene."><meta property="og:image" content="https://tomecmo.github.io/img/social.png">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div class="dark hero">
+  <div class="wrap">
+    <header class="top">
+      <a href="de.html" aria-label="TOM ECMO"><img src="img/logo.svg" alt="TOM ECMO" width="138" height="38"></a>
+      <nav aria-label="Hauptnavigation"><a href="#circuit">Kreislauf</a><a href="#electronics">Elektronik</a><a href="#app">App</a><a href="#status">Stand</a><a href="#contact">Kontakt</a></nav>
+      <div class="lang"><a href="index.html" lang="en" hreflang="en">English</a><a href="de.html" lang="de" hreflang="de" aria-current="page">Deutsch</a></div>
+    </header>
+    <div class="stage">
+      <div class="say">
+        <h1>Kanülieren üben, bevor es ernst wird.</h1>
+        <p>TOM ECMO ist ein offenes Trainingsmodell für ultraschallgesteuerte Gefäßpunktion und <span class="nb">ECMO-Kanülierung</span>. Eine Arterie mit echtem Puls und eine durchströmte Vene laufen durch einen Block aus Gelatine.</p>
+        <div class="acts"><a class="btn" href="#circuit">So funktioniert es</a><a class="btn line" href="mailto:thomas@openecmo.org">Thomas schreiben</a></div>
+      </div>
+      <div class="scan"><canvas width="1160" height="1010" role="img" aria-label="Gezeichneter Ultraschall-Querschnitt durch das Phantom: links eine Vene, rechts eine pulsierende Arterie und eine Nadel."></canvas></div>
+    </div>
+    <div class="pick">
+      <div class="seg" role="group" aria-label="Nadel platzieren"><button type="button" value="artery" aria-pressed="true">Arterie</button><button type="button" value="vein" aria-pressed="false">Vene</button><button type="button" value="tissue" aria-pressed="false">Gelatine</button></div>
+      <p><span class="mouse">Nadel ziehen oder ins Bild klicken.</span><span class="touch">Tippen Sie dorthin, wo die Nadelspitze liegen soll.</span> Im Browser simuliert, nicht gemessen.</p>
+    </div>
+  </div>
+  <div class="strip"><output data-artery="Pulsierender Rückfluss. Sie sind in der Arterie." data-vein="Gleichmäßiger Rückfluss. Sie sind in der Vene." data-tissue="Kein Rückfluss. Weiter vorschieben." data-through="Kein Rückfluss. Sie sind durch das Gefäß hindurch, langsam zurückziehen." data-past="Kein Rückfluss. Sie sind am Gefäß vorbei, zurückziehen und neu ansetzen."><b>112/75 mmHg</b><span>Pulsierender Rückfluss. Sie sind in der Arterie.</span></output><canvas aria-hidden="true"></canvas></div>
+</div>
+
+<main id="main">
+<section class="band practise"><div class="wrap">
+  <div class="shot-l"><figure class="ph to-left"><img src="img/photo/wire-900.webp" srcset="img/photo/wire-900.webp 900w, img/photo/wire.webp 1410w" sizes="(max-width:980px) 100vw, 66vw" width="1410" height="852" alt="Eine Hand führt einen Draht in eine Stahlwanne mit dunkler Gelatine. Gelbe Latexschläuche führen aus den Wannen." loading="lazy"><figcaption>Der Draht liegt. Training an der Vorgängerversion, Dezember 2026.</figcaption></figure><div class="foot"><h2>Was sich üben lässt</h2><p>Die Gelatineblöcke werden nach Gebrauch neu gegossen. Geschallt wird mit dem Gerät, das ohnehin auf der Station steht. TOM ECMO ist ein Trainingsmodell und kein Medizinprodukt.</p><p>Sie planen einen Kurs? <a href="mailto:thomas@openecmo.org">Schreiben Sie Thomas</a>.</p></div></div>
+  <div class="shot-r"><ul class="skills"><li><h3>Ultraschallgesteuerte Punktion</h3><p>Arterie und Vene im Quer- und Längsschnitt darstellen und die Nadelspitze unter Sicht ins Gefäß führen.</p></li><li><h3>Femorale <span class="nb">ECMO-Kanülierung</span></h3><p>Der ganze Ablauf in Seldinger-Technik: Punktion, Draht, Dilatation, Kanüle.</p></li><li><h3>Arterie oder Vene?</h3><p>Rückfluss und Druckkurve zeigen, in welchem Gefäß die Nadel liegt.</p></li></ul><figure class="ph "><img src="img/photo/probe-900.webp" srcset="img/photo/probe-900.webp 900w, img/photo/probe.webp 1188w" sizes="(max-width:980px) 100vw, 50vw" width="1188" height="826" alt="Eine Hand hält einen Schallkopf auf einen Gelatineblock, eine andere bereitet daneben einen Katheter vor." loading="lazy"><figcaption>Erst das Gefäß finden. <span class="nb">ECMO-Kurs</span>, Juni 2026.</figcaption></figure></div>
+</div></section>
+
+<section class="band gel" id="circuit"><div class="wrap">
+  <div class="open"><h2>Der Puls kommt aus einem Ventil</h2><div><p>Die arterielle Pumpe baut nur Druck auf. Ein Magnetventil gibt je Herzschlag einen Stoß frei, und ein Luftpolster, der Windkessel, formt daraus eine arterielle Druckkurve.</p><p>So soll die neue One-Box 2.0 arbeiten. Der erste Lauf mit Wasser steht noch aus. In den Kursen ist bisher die Vorgängerversion im Einsatz.</p></div></div>
+  <div class="plate" tabindex="0" role="group" aria-label="Wasserkreislauf der One-Box 2.0"><svg class="circuit" viewBox="0 -30 1200 670" role="img" aria-labelledby="ct cd"><title id="ct">Wasserkreislauf der One-Box 2.0</title><desc id="cd">Zwei Pumpen stehen in einer Wanne unter dem Phantom. Die arterielle Leitung führt über ein Pulsventil und am Windkessel vorbei in die Arterie und über eine Klemme zurück in die Wanne. Die venöse Leitung läuft durchgehend durch die Vene, entgegen der Richtung der Arterie.</desc>
+<rect x="330" y="60" width="600" height="230" rx="14" fill="#3a6680"/>
+<rect x="330" y="60" width="600" height="26" rx="13" fill="#4d7c97"/>
+<text class="n" x="352" y="118">Gelatineblock</text>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M320 516V400H190V160H1010V524H900" stroke="#0c1a24" stroke-width="20"/>
+<path d="M640 516V350H970V236H280V350H440V524" stroke="#0c1a24" stroke-width="24"/>
+<path d="M320 516V400H190V160H1010V524H900" stroke="#ff6f61" stroke-width="12"/>
+<path d="M640 516V350H970V236H280V350H440V524" stroke="#8ec0f2" stroke-width="16"/></g>
+<path class="flow beat" d="M320 516V400H190V160H1010V524H900" stroke="#fff"/>
+<path class="flow" d="M640 516V350H970V236H280V350H440V524" stroke="#fff"/>
+<path d="M250 440H1080V594a16 16 0 0 1-16 16H266a16 16 0 0 1-16-16Z" fill="none" stroke="#dbe6ec" stroke-width="5"/>
+<path d="M253 512H1077V594a13 13 0 0 1-13 13H266a13 13 0 0 1-13-13Z" fill="#5d9ac0" fill-opacity=".42"/>
+<g fill="#0c1a24" stroke="#dbe6ec" stroke-width="3"><rect x="274" y="520" width="92" height="72" rx="10"/><rect x="594" y="520" width="92" height="72" rx="10"/>
+<rect x="150" y="262" width="80" height="62" rx="8"/>
+<path d="M172 66a18 18 0 0 1 36 0V150H172Z"/></g>
+<path d="M174 66a16 16 0 0 1 32 0v34h-32Z" fill="#dbe6ec" fill-opacity=".28"/><path d="M174 100h32v52h-32Z" fill="#ff6f61"/>
+<path d="M170 278L210 308V278L170 308Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+<g fill="none" stroke="#fff" stroke-width="3"><circle cx="320" cy="556" r="19"/><circle cx="640" cy="556" r="19"/><path d="M313 546l17 10-17 10ZM633 546l17 10-17 10Z" fill="#fff" stroke="none"/></g>
+<g stroke="#dbe6ec" stroke-width="3" fill="#0c1a24"><path d="M1010 330l-18-16v32ZM1010 330l18-16v32Z"/></g>
+<g fill="#fff"><circle cx="258" cy="160" r="9"/><circle cx="360" cy="236" r="9"/></g>
+<path d="M540 6L706 157" stroke="#f4f5f2" stroke-width="5" stroke-linecap="round"/><path d="M516 -16L552 17" stroke="#f4f5f2" stroke-width="16"/>
+<text x="716" y="44">Nadel</text><path d="M710 40L604 58" stroke="#dbe6ec" stroke-width="1.5"/>
+<text class="n" x="500" y="196" style="font-size:19px">Arterie</text><path d="M584 190h44m-11-9 11 9-11 9M628 267h-44m11-9-11 9 11 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text class="n" x="500" y="273" style="font-size:19px">Vene</text>
+<text class="n" x="8" y="96">Windkessel</text><text x="8" y="120">Luftpolster</text>
+<text class="n" x="8" y="290">Pulsventil</text><text x="8" y="314">einmal je Schlag</text>
+<text x="232" y="142">Druck P1</text><text x="340" y="268">Druck P2</text>
+<text class="n" x="1042" y="326">Klemme</text><text x="1042" y="350">Widerstand</text>
+<text class="n" x="382" y="564" style="font-size:19px">Pumpe Arterie</text><text class="n" x="702" y="564" style="font-size:19px">Pumpe Vene</text>
+<text class="n" x="840" y="572">Wanne</text><text x="840" y="595">Pumpen immer unter Wasser</text>
+</svg></div><p class="swipe">Zum Ansehen seitlich wischen.</p>
+  <div class="cap"><p>Die Vene hat eine eigene Pumpe und wird durchgehend durchströmt, entgegen der Richtung der Arterie. Die Zeichnung zeigt den aktuellen Plan mit beiden Pumpen in der Wanne. Durchflussmesser und das Ventil für simulierte Blutungen sind weggelassen.</p><dl class="facts"><div><dt>Gefäße</dt><dd>Latexschlauch, Arterie 10 mm, Vene 14 mm</dd></div><div><dt>Pumpen</dt><dd>2 Kreiselpumpen, 12 V</dd></div><div><dt>Druck</dt><dd>2 Sensoren, 0 bis 10 psi (etwa 517 mmHg)</dd></div><div><dt>Fluss</dt><dd>2 Turbinen-Durchflussmesser</dd></div><div><dt>Abschaltung</dt><dd>450 mmHg, alle Lasten aus</dd></div></dl></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="work" id="electronics">
+    <div class="shot-r board"><div><h2>Eine Box, eine Steuerung</h2><p>Frühere Versionen verteilten Anzeige und Pumpen auf zwei Boxen. Die One-Box 2.0 bringt alles auf eine Platine mit einem ESP32-S3. Nach jedem Einschalten bleiben Pumpen und Ventile aus, bis jemand sie startet.</p><p>Dazu kommen eine 3,5-Zoll-Anzeige mit Drehgeber, eine Sicherung je Kanal und eine Druckmessung mit 16 Bit. Die Hardware steht unter der Lizenz <span class="nb">CERN-OHL-S v2</span>.</p><p>Das Repository mit Schaltplan und Firmware wird mit der ersten Veröffentlichung geöffnet. Wer nachbauen will, kann <a href="mailto:thomas@openecmo.org">Thomas schon jetzt schreiben</a>.</p></div><figure class="ph to-right"><img src="img/photo/board-900.webp" srcset="img/photo/board-900.webp 900w, img/photo/board.webp 1800w" sizes="(max-width:980px) 100vw, 66vw" width="1800" height="1092" alt="Handgelötete Platine mit roten, grünen und gelben Drähten, Sicherungen, Spannungswandler und ESP32-S3." loading="lazy"><figcaption>Die Platine der One-Box Anfang Dezember 2026. Der rote Wandler ist inzwischen ersetzt.</figcaption></figure></div>
+    <details class="more"><summary><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Blockschaltbild für Nachbauer</summary>
+      <div class="plate" tabindex="0" role="group" aria-label="Blockschaltbild für Nachbauer"><img src="img/system-de.svg" alt="Blockschaltbild der One-Box 2.0: links Sensoren, in der Mitte der ESP32-S3, rechts Treiber, Pumpen und Ventile." width="1200" height="840" loading="lazy"></div>
+      <p>Die Firmware schaltet alle Lasten ab, wenn P1 oder P2 über 450 mmHg steigt, ein Drucksensor unplausible Werte liefert, die Sensorversorgung unter 4,5 V fällt oder eine Pumpe trocken läuft. Der eigene Not-Aus für die Lasten, S2, ist noch nicht gebaut. Leistungsmasse (PGND) und Logikmasse müssen an J1.2 verbunden sein, sonst laufen die Lasten von selbst an.</p>
+      <p class="full"><a href="img/system-de.svg">Schaltbild in voller Größe öffnen</a></p>
+    </details>
+  </div>
+  <div class="work app" id="app">
+    <div class="phones"><img src="img/app-de-1.png" alt="App im Demo-Modus mit Zustand, STOPP-Taste und arterieller Druckkurve" width="390" height="844" loading="lazy"><img src="img/app-de-2.png" alt="App im Demo-Modus mit Einstellungen" width="390" height="844" loading="lazy"></div>
+    <div class="txt"><h2>Die App ist ein zweites Bedienfeld</h2><p>Sie zeigt die Druckkurve live und stellt Herzfrequenz, Ventilzeit und Pumpenleistung über Bluetooth ein. Die Grenzwerte setzt das Gerät selbst durch, und ein Stopp am Gerät gilt immer.</p><p>Sie ist mit Flutter für iOS und Android gebaut und hat einen Demo-Modus, der ohne Gerät läuft. Von den 7 Sprachen sind 5 noch nicht muttersprachlich geprüft. Die Software steht unter der MIT-Lizenz.</p></div>
+  </div>
+</div></section>
+
+<section class="band flush" id="status"><div class="wrap">
+  <h2>Wo das Projekt steht</h2>
+  <ol class="state"><li class=""><p class="when">Seit 2025</p><div><h3>Im Einsatz in <span class="nb">ECMO-Kursen</span></h3><p>Die Vorgängerversion läuft in Kursen und in der Weiterbildung auf der Intensivstation.</p></div><figure class="ph setup"><img src="img/photo/setup-900.webp" srcset="img/photo/setup-900.webp 900w, img/photo/setup.webp 1800w" sizes="(max-width:980px) 100vw, 34vw" width="1800" height="1056" alt="Phantom auf einem Tisch: zwei abgedeckte Gelatineblöcke, verbunden mit klaren Schläuchen, dahinter die Steuerbox." loading="lazy"><figcaption>Juni 2026: aufgebaut vor dem Kurs.</figcaption></figure></li><li class=""><p class="when">Mai 2026</p><div><h3>EuroELSO, Dublin</h3><p>Abstract 350 stellte das Phantom der <span class="nb">ECMO-Fachwelt</span> vor.</p></div></li><li class="now"><p class="when">Dezember 2026</p><div><h3>One-Box 2.0 ist gelötet</h3><p>Die Platine sitzt im Gehäuse und startet Firmware 0.4.0. Mit Wasser lief sie noch nicht.</p></div><figure class="ph encoder"><img src="img/photo/encoder-900.webp" srcset="img/photo/encoder-900.webp 900w, img/photo/encoder.webp 1349w" sizes="(max-width:980px) 100vw, 34vw" width="1349" height="1786" alt="Eine Hand hält den Drehgeber mit frisch angelöteten Drähten, dahinter die Platine." loading="lazy"><figcaption>Dezember 2026: Der Drehgeber wird verdrahtet.</figcaption></figure></li><li class="next"><p class="when">Als Nächstes</p><div><h3>Pumpen, Wasser, Validierung</h3><p>Zuerst der Lasttest und der erste Lauf mit Wasser, dann Studien zu Realismus und Lerneffekt.</p></div></li><li class="next"><p class="when">Geplant im Frühjahr 2027</p><div><h3>Launch in Wien</h3><p>Thomas plant, das fertige TOM ECMO zur EuroELSO vom 28. April bis 1. Mai 2027 vorzustellen.</p></div></li></ol>
+</div></section>
+</main>
+
+<div class="dark band-photo"><figure class="ph "><img src="img/photo/course-900.webp" srcset="img/photo/course-900.webp 900w, img/photo/course.webp 1800w" sizes="100vw" width="1800" height="1000" alt="Zwei Personen reichen sich über den Tisch ein Instrument. Davor zwei Gelatineblöcke mit Latexgefäßen, Spritzen und nasse Deckel." loading="lazy"><figcaption><span class="nb">ECMO-Kurs</span>, Juni 2026</figcaption></figure></div>
+<div class="dark" id="contact"><div class="wrap">
+  <div class="who"><img class="face" src="img/photo/thomas.webp" width="540" height="675" alt="Thomas Scheller" loading="lazy">
+    <div><h2>Wer dahintersteht</h2><p>Dr. med. Thomas Scheller ist Schwerpunktleiter Intensivmedizin am Herzzentrum Trier. Er entwickelt TOM ECMO privat und in seiner Freizeit, damit Kanülierungstraining nicht am Preis eines Phantoms scheitert.</p><p>Sie geben Kurse, wollen nachbauen oder forschen zur Simulation? Schreiben Sie ihm.</p><a class="mail" href="mailto:thomas@openecmo.org">thomas@openecmo.org</a><p class="ref">Abstract zur EuroELSO 2026: <span lang="en">TOM ECMO: An Open-Source Maker ECMO Cannulation Phantom With Pulsatile Flow and Intuitive User Interface.</span> ORCID <a class="nb" href="https://orcid.org/0000-0002-5638-4264">0000-0002-5638-4264</a>.</p></div></div>
+  <footer><p>TOM ECMO ist ein Trainingsmodell und kein Medizinprodukt. Nicht an Menschen oder Tieren anwenden und nicht mit klinischen Geräten verbinden. Es ist ein privates Projekt und kein Projekt der Klinik.</p><nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></footer>
+</div></div>
+<script src="js/needle.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TOM ECMO: open training model for cannulation</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An open-source phantom for ultrasound-guided vascular access and ECMO cannulation, with a pulsating artery and a perfused vein.">
+<meta name="theme-color" content="#050d14">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="canonical" href="https://tomecmo.github.io/"><link rel="alternate" hreflang="en" href="https://tomecmo.github.io/"><link rel="alternate" hreflang="de" href="https://tomecmo.github.io/de.html"><link rel="alternate" hreflang="x-default" href="https://tomecmo.github.io/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tomecmo.github.io/"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="TOM ECMO"><meta property="og:description" content="An open-source phantom for ultrasound-guided vascular access and ECMO cannulation, with a pulsating artery and a perfused vein."><meta property="og:image" content="https://tomecmo.github.io/img/social.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="dark hero">
+  <div class="wrap">
+    <header class="top">
+      <a href="index.html" aria-label="TOM ECMO"><img src="img/logo.svg" alt="TOM ECMO" width="138" height="38"></a>
+      <nav aria-label="Main"><a href="#circuit">Circuit</a><a href="#electronics">Electronics</a><a href="#app">App</a><a href="#status">Status</a><a href="#contact">Contact</a></nav>
+      <div class="lang"><a href="index.html" lang="en" hreflang="en" aria-current="page">English</a><a href="de.html" lang="de" hreflang="de">Deutsch</a></div>
+    </header>
+    <div class="stage">
+      <div class="say">
+        <h1>Practise cannulation before it counts.</h1>
+        <p>TOM ECMO is an open training model for ultrasound-guided vascular access and ECMO cannulation. An artery with a real pulse and a perfused vein run through a block of gelatine.</p>
+        <div class="acts"><a class="btn" href="#circuit">See how it works</a><a class="btn line" href="mailto:thomas@openecmo.org">Write to Thomas</a></div>
+      </div>
+      <div class="scan"><canvas width="1160" height="1010" role="img" aria-label="Drawn ultrasound image of the phantom in cross-section: a vein on the left, a pulsating artery on the right and a needle."></canvas></div>
+    </div>
+    <div class="pick">
+      <div class="seg" role="group" aria-label="Place the needle"><button type="button" value="artery" aria-pressed="true">Artery</button><button type="button" value="vein" aria-pressed="false">Vein</button><button type="button" value="tissue" aria-pressed="false">Gelatine</button></div>
+      <p><span class="mouse">Drag the needle or click in the image.</span><span class="touch">Tap where the needle tip should go.</span> Simulated in your browser, not measured.</p>
+    </div>
+  </div>
+  <div class="strip"><output data-artery="Pulsatile backflow. You are in the artery." data-vein="Steady backflow. You are in the vein." data-tissue="No backflow. Keep advancing." data-through="No backflow. You are through the vessel, withdraw slowly." data-past="No backflow. You missed the vessel, withdraw and aim again."><b>112/75 mmHg</b><span>Pulsatile backflow. You are in the artery.</span></output><canvas aria-hidden="true"></canvas></div>
+</div>
+
+<main id="main">
+<section class="band practise"><div class="wrap">
+  <div class="shot-l"><figure class="ph to-left"><img src="img/photo/wire-900.webp" srcset="img/photo/wire-900.webp 900w, img/photo/wire.webp 1410w" sizes="(max-width:980px) 100vw, 66vw" width="1410" height="852" alt="A hand feeds a guide wire into a steel tray of dark gelatine. Yellow latex tubes leave the trays." loading="lazy"><figcaption>Wire in place. Training on the previous version, December 2026.</figcaption></figure><div class="foot"><h2>What you can practise</h2><p>The gelatine blocks are recast after use, and the ultrasound machine is the one you already have. TOM ECMO is a training model, not a medical device.</p><p>Planning a course? <a href="mailto:thomas@openecmo.org">Write to Thomas</a>.</p></div></div>
+  <div class="shot-r"><ul class="skills"><li><h3>Ultrasound-guided puncture</h3><p>Image artery and vein in short and long axis and bring the needle tip into the vessel under vision.</p></li><li><h3>Femoral ECMO cannulation</h3><p>The full Seldinger sequence: puncture, wire, dilation, cannula.</p></li><li><h3>Artery or vein?</h3><p>Backflow and the pressure curve show which vessel the needle is in.</p></li></ul><figure class="ph "><img src="img/photo/probe-900.webp" srcset="img/photo/probe-900.webp 900w, img/photo/probe.webp 1188w" sizes="(max-width:980px) 100vw, 50vw" width="1188" height="826" alt="One hand holds an ultrasound probe on a gelatine block, another prepares a catheter next to it." loading="lazy"><figcaption>Finding the vessel first. ECMO course, June 2026.</figcaption></figure></div>
+</div></section>
+
+<section class="band gel" id="circuit"><div class="wrap">
+  <div class="open"><h2>The pulse comes from a valve</h2><div><p>The arterial pump only builds pressure. A solenoid valve releases one stroke per heartbeat, and an air cushion, the Windkessel, turns that stroke into an arterial pressure curve.</p><p>This is how the new OneBox 2.0 is meant to work. Its first run with water is still to come. Courses have used the previous version so far.</p></div></div>
+  <div class="plate" tabindex="0" role="group" aria-label="Water circuit of the OneBox 2.0"><svg class="circuit" viewBox="0 -30 1200 670" role="img" aria-labelledby="ct cd"><title id="ct">Water circuit of the OneBox 2.0</title><desc id="cd">Two pumps sit in a tub under the phantom. The arterial line runs through a pulse valve and past a Windkessel into the artery, then through a clamp back to the tub. The venous line runs continuously through the vein, in the opposite direction to the artery.</desc>
+<rect x="330" y="60" width="600" height="230" rx="14" fill="#3a6680"/>
+<rect x="330" y="60" width="600" height="26" rx="13" fill="#4d7c97"/>
+<text class="n" x="352" y="118">Gelatine block</text>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M320 516V400H190V160H1010V524H900" stroke="#0c1a24" stroke-width="20"/>
+<path d="M640 516V350H970V236H280V350H440V524" stroke="#0c1a24" stroke-width="24"/>
+<path d="M320 516V400H190V160H1010V524H900" stroke="#ff6f61" stroke-width="12"/>
+<path d="M640 516V350H970V236H280V350H440V524" stroke="#8ec0f2" stroke-width="16"/></g>
+<path class="flow beat" d="M320 516V400H190V160H1010V524H900" stroke="#fff"/>
+<path class="flow" d="M640 516V350H970V236H280V350H440V524" stroke="#fff"/>
+<path d="M250 440H1080V594a16 16 0 0 1-16 16H266a16 16 0 0 1-16-16Z" fill="none" stroke="#dbe6ec" stroke-width="5"/>
+<path d="M253 512H1077V594a13 13 0 0 1-13 13H266a13 13 0 0 1-13-13Z" fill="#5d9ac0" fill-opacity=".42"/>
+<g fill="#0c1a24" stroke="#dbe6ec" stroke-width="3"><rect x="274" y="520" width="92" height="72" rx="10"/><rect x="594" y="520" width="92" height="72" rx="10"/>
+<rect x="150" y="262" width="80" height="62" rx="8"/>
+<path d="M172 66a18 18 0 0 1 36 0V150H172Z"/></g>
+<path d="M174 66a16 16 0 0 1 32 0v34h-32Z" fill="#dbe6ec" fill-opacity=".28"/><path d="M174 100h32v52h-32Z" fill="#ff6f61"/>
+<path d="M170 278L210 308V278L170 308Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+<g fill="none" stroke="#fff" stroke-width="3"><circle cx="320" cy="556" r="19"/><circle cx="640" cy="556" r="19"/><path d="M313 546l17 10-17 10ZM633 546l17 10-17 10Z" fill="#fff" stroke="none"/></g>
+<g stroke="#dbe6ec" stroke-width="3" fill="#0c1a24"><path d="M1010 330l-18-16v32ZM1010 330l18-16v32Z"/></g>
+<g fill="#fff"><circle cx="258" cy="160" r="9"/><circle cx="360" cy="236" r="9"/></g>
+<path d="M540 6L706 157" stroke="#f4f5f2" stroke-width="5" stroke-linecap="round"/><path d="M516 -16L552 17" stroke="#f4f5f2" stroke-width="16"/>
+<text x="716" y="44">Needle</text><path d="M710 40L604 58" stroke="#dbe6ec" stroke-width="1.5"/>
+<text class="n" x="500" y="196" style="font-size:19px">Artery</text><path d="M584 190h44m-11-9 11 9-11 9M628 267h-44m11-9-11 9 11 9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text class="n" x="500" y="273" style="font-size:19px">Vein</text>
+<text class="n" x="8" y="96">Windkessel</text><text x="8" y="120">air cushion</text>
+<text class="n" x="8" y="290">Pulse valve</text><text x="8" y="314">once per beat</text>
+<text x="232" y="142">Pressure P1</text><text x="340" y="268">Pressure P2</text>
+<text class="n" x="1042" y="326">Clamp</text><text x="1042" y="350">resistance</text>
+<text class="n" x="382" y="564" style="font-size:19px">Arterial pump</text><text class="n" x="702" y="564" style="font-size:19px">Venous pump</text>
+<text class="n" x="840" y="572">Tub</text><text x="840" y="595">pumps always under water</text>
+</svg></div><p class="swipe">Swipe sideways to see the whole drawing.</p>
+  <div class="cap"><p>The vein has its own pump and runs continuously, in the opposite direction to the artery. The drawing shows the current plan with both pumps in the tub. It leaves out the flow meters and the valve for simulated bleeding.</p><dl class="facts"><div><dt>Vessels</dt><dd>Latex tubing, 10 mm artery and 14 mm vein</dd></div><div><dt>Pumps</dt><dd>2 centrifugal pumps, 12 V</dd></div><div><dt>Pressure</dt><dd>2 sensors, 0 to 10 psi (about 517 mmHg)</dd></div><div><dt>Flow</dt><dd>2 turbine flow meters</dd></div><div><dt>Cut-off</dt><dd>450 mmHg, all loads off</dd></div></dl></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="work" id="electronics">
+    <div class="shot-r board"><div><h2>One box, one controller</h2><p>Earlier versions split display and pumps between two boxes. The OneBox 2.0 brings everything onto one board around an ESP32-S3. After every power-up all pumps and valves stay off until someone starts them.</p><p>It has a 3.5 inch display with a rotary encoder, a fuse for every channel and 16-bit pressure measurement. The hardware is licensed under <span class="nb">CERN-OHL-S v2</span>.</p><p>The repository with schematics and firmware opens to the public with the first release. If you want to build one, you can <a href="mailto:thomas@openecmo.org">write to Thomas</a> now.</p></div><figure class="ph to-right"><img src="img/photo/board-900.webp" srcset="img/photo/board-900.webp 900w, img/photo/board.webp 1800w" sizes="(max-width:980px) 100vw, 66vw" width="1800" height="1092" alt="Hand-soldered circuit board with red, green and yellow wires, fuses, a voltage converter and the ESP32-S3." loading="lazy"><figcaption>The OneBox board in early December 2026. The red converter has since been replaced.</figcaption></figure></div>
+    <details class="more"><summary><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Block diagram for builders</summary>
+      <div class="plate" tabindex="0" role="group" aria-label="Block diagram for builders"><img src="img/system-en.svg" alt="Block diagram of the OneBox 2.0: sensors on the left, ESP32-S3 in the middle, drivers, pumps and valves on the right." width="1200" height="840" loading="lazy"></div>
+      <p>The firmware switches all loads off if P1 or P2 exceeds 450 mmHg, a pressure sensor gives an implausible reading, the sensor supply drops below 4.5 V or a pump runs dry. The separate emergency stop for the loads, S2, is not built yet. Power ground (PGND) and logic ground must be joined at J1.2, otherwise the loads start on their own.</p>
+      <p class="full"><a href="img/system-en.svg">Open the diagram at full size</a></p>
+    </details>
+  </div>
+  <div class="work app" id="app">
+    <div class="phones"><img src="img/app-en-1.png" alt="App in demo mode with state, STOP button and live arterial pressure curve" width="390" height="844" loading="lazy"><img src="img/app-en-2.png" alt="App in demo mode with settings" width="390" height="844" loading="lazy"></div>
+    <div class="txt"><h2>The app is a second control panel</h2><p>It shows the live pressure curve and sets heart rate, valve timing and pump power over Bluetooth. Limits are enforced by the device itself, and stopping at the device always wins.</p><p>It is built with Flutter for iOS and Android and has a demo mode that needs no device. Of its 7 languages, 5 still need native review. The software is licensed under MIT.</p></div>
+  </div>
+</div></section>
+
+<section class="band flush" id="status"><div class="wrap">
+  <h2>Where the project stands</h2>
+  <ol class="state"><li class=""><p class="when">Since 2025</p><div><h3>Used in ECMO courses</h3><p>The previous generation runs in courses and in intensive care training.</p></div><figure class="ph setup"><img src="img/photo/setup-900.webp" srcset="img/photo/setup-900.webp 900w, img/photo/setup.webp 1800w" sizes="(max-width:980px) 100vw, 34vw" width="1800" height="1056" alt="Phantom on a table: two covered gelatine blocks, connected by clear hoses, and the control box behind them." loading="lazy"><figcaption>June 2026: set up before the course.</figcaption></figure></li><li class=""><p class="when">May 2026</p><div><h3>EuroELSO, Dublin</h3><p>Abstract 350 presented the phantom to the ECMO community.</p></div></li><li class="now"><p class="when">December 2026</p><div><h3>OneBox 2.0 is soldered</h3><p>The board sits in its enclosure and starts firmware 0.4.0. It has not run with water yet.</p></div><figure class="ph encoder"><img src="img/photo/encoder-900.webp" srcset="img/photo/encoder-900.webp 900w, img/photo/encoder.webp 1349w" sizes="(max-width:980px) 100vw, 34vw" width="1349" height="1786" alt="A hand holds the rotary encoder with freshly soldered wires, the circuit board behind it." loading="lazy"><figcaption>December 2026: wiring the rotary encoder.</figcaption></figure></li><li class="next"><p class="when">Next</p><div><h3>Pumps, water, validation</h3><p>First the load test and the first run with water, then studies on realism and learning.</p></div></li><li class="next"><p class="when">Planned for spring 2027</p><div><h3>Launch in Vienna</h3><p>Thomas plans to present the finished TOM ECMO during EuroELSO, 28 April to 1 May 2027.</p></div></li></ol>
+</div></section>
+</main>
+
+<div class="dark band-photo"><figure class="ph "><img src="img/photo/course-900.webp" srcset="img/photo/course-900.webp 900w, img/photo/course.webp 1800w" sizes="100vw" width="1800" height="1000" alt="Two people pass a tool across the table. In front of them two gelatine blocks with latex vessels, syringes and wet lids." loading="lazy"><figcaption>ECMO course, June 2026</figcaption></figure></div>
+<div class="dark" id="contact"><div class="wrap">
+  <div class="who"><img class="face" src="img/photo/thomas.webp" width="540" height="675" alt="Thomas Scheller" loading="lazy">
+    <div><h2>Who is behind it</h2><p>Dr. med. Thomas Scheller is Section Head, Intensive Care Medicine, at the Heart Centre Trier, Germany. He develops TOM ECMO privately and in his own time, so that cannulation training does not fail on the price of a phantom.</p><p>You run courses, want to build one or do research on simulation? Write to him.</p><a class="mail" href="mailto:thomas@openecmo.org">thomas@openecmo.org</a><p class="ref">EuroELSO 2026 abstract: TOM ECMO: An Open-Source Maker ECMO Cannulation Phantom With Pulsatile Flow and Intuitive User Interface. ORCID <a class="nb" href="https://orcid.org/0000-0002-5638-4264">0000-0002-5638-4264</a>.</p></div></div>
+  <footer><p>TOM ECMO is a training model, not a medical device. Never use it on humans or animals or connect it to clinical equipment. It is a private project and not a project of the hospital.</p><nav aria-label="Legal"><a href="impressum.html">Legal notice (German)</a><a href="datenschutz.html">Privacy (German)</a></nav></footer>
+</div></div>
+<script src="js/needle.js"></script>
+</body>
+</html>
